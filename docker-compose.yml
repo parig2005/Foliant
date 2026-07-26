@@ -1,0 +1,29 @@
+services:
+  foliant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: foliant-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - foliant_chroma_data:/app/chroma_db
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - foliant-net
+
+volumes:
+  foliant_chroma_data:
+    driver: local
+
+networks:
+  foliant-net:
+    driver: bridge
