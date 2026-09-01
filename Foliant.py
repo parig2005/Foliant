@@ -75,9 +75,9 @@ def build_rag_chain(api_key, pdf_bytes, pdf_name):
 
     # Step 4 — LLM
     llm = ChatGoogleGenerativeAI(
-        model       = "gemini-2.5-flash",
-        temperature = 0.2
-    )
+    model       = "gemini-flash-latest",
+    temperature = 0.2
+)
 
     # Step 5 — Prompt
     prompt = PromptTemplate.from_template("""
@@ -147,3 +147,4 @@ if question := st.chat_input("Ask a question about your PDF..."):
 
     # Save assistant message
     st.session_state.messages.append({"role": "assistant", "content": answer})
+
